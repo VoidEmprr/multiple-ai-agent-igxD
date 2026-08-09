@@ -10,10 +10,11 @@ from groq import Groq, RateLimitError
 
 load_dotenv()
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder="../templates", static_folder="../static")
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-SAVES_DIR = os.path.join(BASE_DIR, "saves")
+
+SAVES_DIR = os.path.join("/tmp", "saves") if os.environ.get("VERCEL") else os.path.join(BASE_DIR, "../saves")
 os.makedirs(SAVES_DIR, exist_ok=True)
 
 DEFAULT_API_KEY = os.getenv("GROQ_API_KEY", "")
