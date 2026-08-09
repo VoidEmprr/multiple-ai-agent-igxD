@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><text y=%2214%22 font-size=%2214%22>❤️</text></svg>">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project sekian</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div id="toast-stack" class="toast-stack"></div>
+
+<section id="screen-title" class="screen active">
+  <div class="title-hero">
+    <h1>Multi Agent Discuss</h1>
+    <p>Multiple ai(3) discuss at the same time and make the answer much better.</p>
+  </div>
+
+  <div class="title-panels">
+    <div class="panel">
+      <h3>🆕 New Game</h3>
+      <input id="new-title-input" type="text" placeholder="Judul cerita, mis. Petualangan Skripsi" maxlength="80">
+      <button id="btn-new-game" class="btn btn-primary">▶ Mulai Cerita Baru</button>
+    </div>
+
+    <div class="panel">
+      <h3>📂 Continue</h3>
+      <div id="saves-list" class="saves-list">
+        <p class="muted">Memuat daftar cerita...</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="env-hint" id="env-hint"></p>
+</section>
+
+<section id="screen-game" class="screen">
+  <header class="topbar">
+    <div class="day-banner"><span id="day-banner-text" class="day-banner-text">DAY 1</span></div>
+    <div class="topbar-actions">
+      <button id="btn-settings" class="btn btn-ghost" title="Pengaturan">⚙</button>
+      <button id="btn-history" class="btn btn-ghost" title="Riwayat">📜</button>
+      <button id="btn-save-exit" class="btn btn-ghost" title="Simpan & Kembali">💾</button>
+    </div>
+  </header>
+
+  <h2 class="arena-title"> ARENA</h2>
+
+  <div id="gacha-stage" class="gacha-stage">
+  </div>
+
+  <div id="status-line" class="status-line"></div>
+
+  <div id="dialogue-area"></div>
+  <div id="mode-selector">
+    <button type="button" class="btn mode-btn active" data-mode="Debate"> Debate(ABC0)</button>
+    <button type="button" class="btn mode-btn" data-mode="creative"> Creative (A)</button>
+    <button type="button" class="btn mode-btn" data-mode="critics"> Critics (B)</button>
+    <button type="button" class="btn mode-btn" data-mode="conclusion"> Advice (C)</button>
+    <button type="button" class="btn mode-btn" data-mode="architect"> Architect (0)</button>
+  </div>
+  
+  <form id="chat-form" class="chat-form">
+    <input id="chat-input" type="text" placeholder="Ketik pertanyaan / draft masalah teknis kamu..." autocomplete="off">
+    <button type="submit" class="btn btn-primary" id="btn-send">Kirim</button>
+  </form>
+</section>
+>
+<aside id="settings-drawer" class="drawer">
+  <div class="drawer-head">
+    <h3>⚙ Pengaturan</h3>
+    <button id="btn-close-settings" class="btn btn-ghost">✕</button>
+  </div>
+  <label class="field-label">Groq API Key</label>
+  <input id="api-key-input" type="password" placeholder="{{ 'Pakai default dari .env' if has_env_key else 'Belum ada GROQ_API_KEY di .env' }}">
+
+  <label class="field-label">Model</label>
+  <select id="model-select">
+    {% for m in models %}
+    <option value="{{ m }}">{{ m }}</option>
+    {% endfor %}
+  </select>
+
+  <label class="field-label">Max Debat Loop: <span id="max-retries-value">2</span></label>
+  <input id="max-retries-slider" type="range" min="1" max="3" value="2">
+
+  <label class="field-label toggle-row">
+    <span>🔊 Efek Suara Ketikan</span>
+    <input id="sound-toggle" type="checkbox" checked>
+  </label>
+
+  <button id="btn-reset-story" class="btn btn-danger">🗑 Reset Story</button>
+</aside>
+<div id="drawer-backdrop" class="drawer-backdrop"></div>
+
+<aside id="history-drawer" class="drawer drawer-right">
+  <div class="drawer-head">
+    <h3>📜 Story Backlog</h3>
+    <button id="btn-close-history" class="btn btn-ghost">✕</button>
+  </div>
+  <div id="history-list" class="history-list">
+    <p class="muted">Belum ada riwayat.</p>
+  </div>
+</aside>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

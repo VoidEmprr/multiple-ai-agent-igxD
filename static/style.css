@@ -1,0 +1,154 @@
+:root {
+  --bg: #000000;
+  --box-bg: #000000;
+  --border: #ffffff;
+  --text: #ffffff;
+  --muted: #888888;
+  --accent-yellow: #ffcc00;
+  --accent-cyan: #00ffff;
+  --accent-red: #ff3333;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Press Start 2P', monospace;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.pixel { font-family: 'Press Start 2P', cursive; }
+
+/* ---------- SCREENS ---------- */
+.screen { display: none; height: 100vh; padding: 15px; max-width: 950px; margin: 0 auto; flex-direction: column; justify-content: space-between; }
+.screen.active { display: flex; }
+
+/* ---------- TITLE SCREEN (COMPACT) ---------- */
+.title-hero { text-align: center; margin-top: 20px; }
+.title-hero h1 { font-size: 26px; color: var(--accent-yellow); text-shadow: 3px 3px 0 #555; margin-bottom: 8px; }
+.title-hero p { font-size: 10px; color: var(--accent-cyan); }
+.title-panels { display: flex; gap: 15px; justify-content: center; margin-top: 20px; }
+.panel { background: #0c0c0c; border: 2px solid var(--border); border-radius: 0px; padding: 15px; flex: 1; max-width: 380px; }
+.panel h3 { font-size: 12px; color: var(--accent-yellow); margin-top: 0; }
+.saves-list { max-height: 180px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+.save-item { display: flex; justify-content: space-between; align-items: center; background: #111; border: 1px solid var(--border); padding: 8px; }
+.save-item-meta { display: flex; flex-direction: column; gap: 2px; }
+.save-item-title { font-size: 11px; }
+.save-item-sub { font-size: 8px; color: var(--muted); }
+.env-hint { text-align: center; color: var(--muted); font-size: 9px; margin-top: 10px; }
+
+/* ---------- BUTTONS / INPUTS (UNDERTALE RETRO STYLE) ---------- */
+input[type="text"], input[type="password"], select {
+  width: 100%; background: #000; border: 2px solid var(--border); color: var(--text);
+  padding: 10px; font-family: 'Press Start 2P', monospace; font-size: 11px; margin-bottom: 10px; outline: none;
+}
+input:focus { border-color: var(--accent-yellow); }
+
+.btn {
+  cursor: pointer; background: #000; border: 2px solid var(--border); color: var(--text);
+  padding: 8px 14px; font-family: 'Press Start 2P', monospace; font-size: 10px; text-transform: uppercase; transition: 0.1s;
+}
+.btn:hover { background: var(--text); color: #000; }
+.btn-primary { background: var(--accent-yellow); color: #000; border-color: var(--accent-yellow); width: 100%; font-weight: bold; }
+.btn-primary:hover { background: #ffdd44; color: #000; }
+.btn-ghost { background: transparent; border: 1px solid var(--muted); color: var(--muted); font-size: 9px; }
+.btn-ghost:hover { border-color: var(--text); color: var(--text); background: transparent; }
+.btn-danger { background: #330000; border-color: var(--accent-red); color: #ff8888; width: 100%; margin-top: 10px; font-size: 9px; }
+
+/* ---------- GAME SCREEN (COMPACT NO-SCROLL) ---------- */
+.topbar { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #222; padding-bottom: 8px; }
+.topbar-actions { display: flex; gap: 6px; }
+.day-banner-text { font-size: 9px; color: #000; background: var(--accent-yellow); padding: 5px 12px; }
+.arena-title { text-align: center; font-size: 11px; color: var(--accent-cyan); margin: 6px 0; }
+
+/* ---------- FIXED GACHA STAGE (AVATAR FIX) ---------- */
+.gacha-stage {
+  background: #050505; border: 2px solid var(--border); padding: 10px;
+  display: flex; justify-content: space-around; align-items: center; gap: 10px; margin-bottom: 8px;
+}
+.char-card {
+  display: flex; flex-direction: column; align-items: center; width: 90px;
+  opacity: 0.4; transition: 0.2s; filter: grayscale(100%);
+}
+
+.char-card.active { opacity: 1; transform: scale(1.1); filter: none; border-color: var(--accent-yellow); }
+.sprite-img { width: 50px; height: 50px; background: #111; border: 2px solid var(--border); image-rendering: pixelated; }
+.char-tag { font-size: 7px; margin-top: 4px; padding: 2px 4px; background: #111; border: 1px solid var(--border); white-space: nowrap; }
+
+.trust-wrap { width: 100%; margin-top: 4px; display: none; } /* Compact mode sembunyikan bar trust kecil agar muat */
+
+/* ---------- STATUS LINE ---------- */
+.status-line { min-height: 15px; text-align: center; font-size: 9px; color: var(--accent-yellow); margin-bottom: 4px; }
+
+/* ---------- UNDERTALE DIALOGUE BOX ---------- */
+#dialogue-area { display: flex; flex-direction: column; flex: 1; margin-bottom: 8px; max-height: 250px; }
+
+.vn-box {
+  background: #000000; border: 3px solid var(--border); border-radius: 0px;
+  padding: 15px; height: 100%; display: flex; flex-direction: column; justify-content: space-between;
+  box-shadow: 0 0 15px rgba(255,255,255,0.1);
+}
+.vn-header { font-size: 9px; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; border-bottom: 1px dashed #333; padding-bottom: 6px; }
+.vn-header img { width: 22px; height: 22px; border: 1px solid var(--border); image-rendering: pixelated; }
+.vn-body { font-size: 11px; line-height: 1.6; white-space: pre-wrap; overflow-y: auto; max-height: 140px; padding-right: 5px; }
+
+.vn-box.clarification { border-color: var(--accent-yellow); }
+.vn-box.final { border-color: var(--accent-cyan); box-shadow: 0 0 10px rgba(0,255,255,0.3); }
+
+/* ---------- MODE SELECTOR PILLS (COMPACT) ---------- */
+#mode-selector { display: flex; gap: 4px; margin-bottom: 6px; overflow-x: auto; padding-bottom: 2px; }
+.mode-btn { font-size: 7px; padding: 5px 8px; border-radius: 0; background: #000; border: 1px solid var(--border); white-space: nowrap; color: #888; }
+.mode-btn.active { color: #000; font-weight: bold; background: var(--accent-yellow) !important; border-color: var(--accent-yellow); }
+
+/* ---------- CHAT FORM ---------- */
+.chat-form { display: flex; gap: 8px; margin-bottom: 5px; }
+.chat-form input { margin-bottom: 0; font-size: 10px; padding: 8px; }
+.chat-form .btn { width: auto; white-space: nowrap; font-size: 9px; }
+
+/* ---------- DRAWERS ---------- */
+.drawer-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 40; }
+.drawer-backdrop.active { display: block; }
+.drawer { position: fixed; top: 0; bottom: 0; width: 280px; max-width: 85vw; background: #050505; border-left: 2px solid var(--border); padding: 15px; z-index: 50; transform: translateX(100%); transition: transform .2s ease; overflow-y: auto; font-family: 'Press Start 2P', monospace; }
+.drawer.drawer-right { right: 0; }
+#settings-drawer { right: 0; }
+.drawer.open { transform: translateX(0); }
+.drawer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 10px; border-bottom: 1px solid #333; padding-bottom: 8px; }
+.field-label { display: block; font-size: 8px; color: var(--muted); margin-bottom: 4px; margin-top: 10px; }
+.toggle-row { display: flex; justify-content: space-between; align-items: center; font-size: 8px; }
+/* ---------- HISTORY DRAWER (FIXED & READABLE) ---------- */
+.drawer {
+  position: fixed; top: 0; bottom: 0; width: 360px; max-width: 90vw;
+  background: #050505; border-left: 2px var(--border) solid; padding: 15px;
+  z-index: 50; transform: translateX(100%); transition: transform .2s ease;
+  display: flex; flex-direction: column; font-family: 'Press Start 2P', monospace;
+}
+
+.history-list {
+  display: flex; flex-direction: column; gap: 12px;
+  overflow-y: auto; flex: 1; padding-right: 5px;
+}
+
+.history-entry {
+  background: #0a0a0a; border: 2px solid var(--border); padding: 10px;
+  font-size: 8px; line-height: 1.5; word-wrap: break-word;
+}
+
+.history-entry .hu {
+  color: var(--accent-cyan); margin-bottom: 6px; border-bottom: 1px dashed #333; padding-bottom: 4px;
+}
+
+.history-entry .ha {
+  color: var(--text); white-space: pre-wrap; max-height: none; overflow: visible;
+}
+.muted { color: var(--muted); font-size: 9px; }
+
+/* TOASTS */
+.toast-stack { position: fixed; top: 10px; right: 10px; display: flex; flex-direction: column; gap: 6px; z-index: 100; font-family: 'Press Start 2P'; }
+.toast { background: #000; border: 2px solid var(--border); border-left: 4px solid var(--accent-cyan); padding: 8px 10px; font-size: 8px; max-width: 250px; }
+.toast.error { border-left-color: var(--accent-red); }
+.toast.rankup { border-left-color: var(--accent-yellow); }
